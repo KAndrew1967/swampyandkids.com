@@ -1,58 +1,258 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Swampy &amp; Kids | Targeted Grazing</title>
-  <meta name="description" content="Swampy & Kids — Targeted Grazing, Vegetation Management, Land Stewardship, and Working Goats in Burlington, North Carolina.">
-  <style>
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      min-height: 100%;
-      background: #f3ead7;
-    }
-    body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-    }
-    .landing {
-      position: relative;
-      width: 100%;
-      max-width: 1536px;
-      line-height: 0;
-    }
-    .landing img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    /* Transparent tap target over the CONNECT / QR area.
-       The QR itself remains untouched in the PNG. */
-    .connect {
-      position: absolute;
-      left: 76%;
-      top: 2%;
-      width: 19%;
-      height: 41%;
-      display: block;
-    }
-    .connect:focus-visible {
-      outline: 3px solid currentColor;
-      outline-offset: 3px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swampy &amp; Kids — Burlington, NC</title>
+<meta name="description" content="Swampy & Kids — electronic device help, e-waste cleanouts, and targeted grazing consultations in the Burlington, NC area. Books by Andrew “Swampy” Goodwin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f8f7f1;
+    --green: #18360c;
+    --green-soft: #2c5220;
+    --panel: #fdfcf8;
+    --line: #c9cdbd;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--cream);
+    color: var(--green);
+    font-family: "Cabin", "Segoe UI", Arial, sans-serif;
+    line-height: 1.55;
+    font-size: 18px;
+  }
+  h1, h2, h3 {
+    font-family: "Oswald", "Arial Narrow", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- Hero ---------- */
+  header.hero {
+    text-align: center;
+    padding: 40px 0 8px;
+  }
+  header.hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+  }
+  header.hero .tagline {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--green-soft);
+    margin-top: 8px;
+  }
+  .hero-art {
+    margin: 26px auto 10px;
+    max-width: 880px;
+  }
+  .hero-art img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 3px solid var(--green);
+    border-radius: 14px;
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 30px 0 6px; }
+  section > h2 {
+    font-size: 1.7rem;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .service {
+    background: var(--panel);
+    border: 2px solid var(--green);
+    border-radius: 12px;
+    padding: 20px 18px;
+  }
+  .service h3 { font-size: 1.2rem; margin-bottom: 10px; }
+  .service p { font-size: 1rem; }
+  .area-line {
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.08rem;
+    margin: 22px 0 4px;
+  }
+
+  /* ---------- SI Moneymaker + Books panels ---------- */
+  .panel {
+    background: var(--panel);
+    border: 2px solid var(--green);
+    border-radius: 12px;
+    padding: 22px 20px;
+    text-align: center;
+  }
+  .panel h3 { font-size: 1.3rem; margin-bottom: 12px; }
+  .panel p { font-size: 1.02rem; margin-bottom: 10px; }
+  .panel img.books-art {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    display: block;
+    border: 2px solid var(--green);
+    border-radius: 10px;
+    margin: 0 auto 14px;
+  }
+  .book-title {
+    font-family: "Oswald", "Arial Narrow", sans-serif;
+    text-transform: uppercase;
+    font-size: 1.15rem;
+    margin-top: 12px;
+  }
+  .book-qr {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 12px 0 2px;
+  }
+  .book-qr .more-info {
+    font-family: "Oswald", "Arial Narrow", sans-serif;
+    text-transform: uppercase;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+  }
+  .book-qr .arrow { font-size: 1.5rem; font-weight: 700; }
+  .book-qr a { display: block; line-height: 0; }
+  .book-qr img {
+    width: 118px;
+    height: 118px;
+    border: 2px solid var(--green);
+    border-radius: 8px;
+    background: #fff;
+  }
+  .book-qr-cap { font-size: 0.92rem; }
+  .si-panel { text-align: left; }
+  .si-panel h3 { text-align: center; }
+  .si-panel ul { margin: 6px 0 12px 22px; }
+  .si-panel li { margin-bottom: 8px; }
+  .si-panel .closing {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 0;
+  }
+  .books-panel { max-width: 700px; margin: 0 auto; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    margin-top: 40px;
+    background: var(--green);
+    color: var(--cream);
+    text-align: center;
+    padding: 26px 16px 30px;
+  }
+  footer .name {
+    font-family: "Oswald", "Arial Narrow", sans-serif;
+    text-transform: uppercase;
+    font-size: 1.3rem;
+    letter-spacing: 0.03em;
+    margin-bottom: 8px;
+  }
+  footer a { color: var(--cream); }
+  footer .contact-line { font-size: 1.05rem; }
+  footer .contact-line span { white-space: nowrap; }
+
+  /* ---------- Narrow screens ---------- */
+  @media (max-width: 820px) {
+    .services { grid-template-columns: 1fr; }
+    header.hero h1 { font-size: 2.3rem; }
+    header.hero .tagline { font-size: 1.1rem; }
+    body { font-size: 17px; }
+  }
+</style>
 </head>
 <body>
-  <main class="landing">
-    <img src="swampy-and-kids-under-construction.png"
-         alt="Swampy & Kids — website under construction. Targeted grazing, vegetation management, land stewardship, and working goats.">
-    <a class="connect"
-       href="https://dot.cards/swampyandkids"
-       aria-label="Connect with Swampy & Kids"
-       title="Connect with Swampy & Kids"></a>
-  </main>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Swampy &amp; Kids</h1>
+    <p class="tagline">Helping People &amp; Planet — One Fix, One Goat, One Ride at a Time.</p>
+    <div class="hero-art">
+      <img src="Swampy-Kids-Business-Card-V3-FRONT-TYPESET.png" alt="Swampy &amp; Kids — Andrew “Swampy” Goodwin with the goats, the rideshare car, and a box of old electronics">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-label="Services">
+    <h2>What We Do</h2>
+    <div class="services">
+      <div class="service">
+        <h3>Electronic Device Help</h3>
+        <p>Most visits start at $25 — at your home. Friendly, patient help with computers, phones, and tablets in the Burlington area. Not a repair shop — we never ask for your passwords.</p>
+      </div>
+      <div class="service">
+        <h3>eWaste Cleanouts</h3>
+        <p>Free pickup on usable loads, free estimates. We clear out old electronics; loads with resale life ride free, and true junk haul-out is a low-cost removal service.</p>
+      </div>
+      <div class="service">
+        <h3>Targeted Grazing</h3>
+        <p>Vegetation management consultations. Consulting on targeted grazing for overgrowth — the consultation is ours; the grazing work itself is placed by referral.</p>
+      </div>
+    </div>
+    <p class="area-line">Burlington area — farther out, call first: travel is extra.</p>
+  </section>
+
+  <section aria-label="The SI Moneymaker">
+    <div class="panel si-panel">
+      <h3>Introducing the SI Moneymaker</h3>
+      <p>The SI Moneymaker is made to do one thing: when you're not using it, it makes you money in the artificial intelligence space. And it is a real computer — Windows, gaming, serious frames per second — so you can use it as one whenever you want. Use it when you want it; it earns when you don't.</p>
+      <p>It has its own onboard video, so it's a complete computer with or without a graphics card — if a card ever goes down, you still have a computer. It can even pull duty as a test bench. Other builds at $3,000 don't do the same: they're built to mine Salad and that's it — no onboard video, so without a graphics card there's no computer at all. The SI Moneymaker costs far less and does far more — a better product for less money.</p>
+      <p>One thing we want to be plain about: we don't build computers. Swampy &amp; Kids makes this one specific device — we found it can be a genuinely good thing, and we can customize it to a degree for you. If you need a computer for school, work, or anything else, that's not us — we have local partners we'll gladly refer you to. And if all of this is new to you, that's alright — we can help you understand it.</p>
+      <ul>
+        <li><strong>How it earns:</strong> when the machine is sitting idle, it joins a distributed computing network (Salad) and rents out its processing power to AI work, earning as it runs.</li>
+        <li><strong>You own the machine:</strong> each SI Moneymaker is built to order by Swampy &amp; Kids.</li>
+        <li><strong>Hosted option:</strong> no space or setup for it at home? We can host your machine for you — it lives with us on metered power billed at cost, you get a live view of your own device working, and earnings split 60/40 in your favour, with no management fee.</li>
+      </ul>
+      <p class="closing">Ask me about earning with AI.</p>
+    </div>
+  </section>
+
+  <section aria-label="Books">
+    <div class="panel books-panel">
+      <h3>Also from Swampy &amp; Kids</h3>
+      <img class="books-art" src="books-art.png" alt="Swampy holding the Working Goats 101 book, with a goat">
+      <p class="book-title">Working Goats 101</p>
+      <p>The practical guide to working goats.</p>
+      <div class="book-qr">
+        <span class="more-info">More info</span>
+        <span class="arrow" aria-hidden="true">→</span>
+        <a href="https://www.amazon.com/dp/B0HH8HSKKF?tag=swampyandkids-20" target="_blank" rel="noopener">
+          <img src="qr-wg101.png" alt="QR code for Working Goats 101 on Amazon">
+        </a>
+      </div>
+      <p class="book-qr-cap">Working Goats 101 on Amazon — scan the code, or tap it.</p>
+      <p class="book-title">Stop Donating Miles</p>
+      <p>Rideshare for the Busted Up and Broken.</p>
+      <p>Books by Andrew “Swampy” Goodwin.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="name">Andrew “Swampy” Goodwin</p>
+  <p class="contact-line">
+    <span><a href="tel:+13365059481">(336) 505-9481</a></span> ·
+    <span><a href="mailto:andrew@swampyandkids.com">andrew@swampyandkids.com</a></span> ·
+    <span>swampyandkids.com</span> ·
+    <span>Burlington, NC area</span>
+  </p>
+</footer>
+
 </body>
 </html>
