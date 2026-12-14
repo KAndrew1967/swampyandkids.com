@@ -40,7 +40,8 @@ nav a[aria-current="page"]{background:#f8f7f1;color:#18360c;border-color:#f8f7f1
 .count b{display:block;font-family:Oswald,"Arial Narrow",sans-serif;font-size:38px;line-height:1}
 .count span{display:block;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;margin-top:7px}
 .ticker .fine{font-size:14px;line-height:1.45}.real .fine{color:#e5eadb}.asof{font-size:14px;font-weight:800}
-.coming{border:3px dashed #2c5220}@media(max-width:430px){.count b{font-size:33px}.counts{gap:8px}}
+.coming{border:3px dashed #2c5220}@media(max-width:430px){.count b{font-size:29px}.counts{gap:8px}}
+.vacation{background:#18360c;color:#f8f7f1;border-radius:14px;padding:16px;margin:18px 0}.vacation p{margin:6px 0 0}
 </style></head><body>
 <header class="top"><div class="in"><a class="brand" href="../">Swampy &amp; Kids</a><div class="place">Burlington, North Carolina</div><nav aria-label="Main"><a href="../">Home</a><a href="../services/">Services</a><a href="../books/">Books</a><a href="../drivers/" aria-current="page">Drivers</a><a href="../si-moneymaker/">SI Moneymaker</a><a href="../contact/">Contact</a></nav></div></header>
 <main class="wrap">
@@ -66,15 +67,16 @@ nav a[aria-current="page"]{background:#f8f7f1;color:#18360c;border-color:#f8f7f1
 
 <section class="ticker sim" aria-labelledby="sj-title">
 <div class="step">SJ / Swampy Junior — simulated test</div><h2 id="sj-title">Swampy, put in the Holodeck</h2>
-<p><b>Swampy Junior is a virtual driver. He’s Swampy put on the Holodeck and doing his thing</b> — giving the system rigorous around-the-clock testing and turning what he finds into suggested improvements. He is not another real driver, and he is not a testimonial.</p>
-<div class="counts"><div class="count"><b id="sj-offers">2,745</b><span>lifetime simulated<br>offers evaluated</span></div><div class="count"><b id="sj-days">154</b><span>lifetime virtual<br>days completed</span></div>
-<div class="count"><b id="sj-miles">14,711.0</b><span>lifetime simulated<br>trail miles</span></div><div class="count"><b id="sj-improvements">5</b><span>suggested improvements<br>found in current testing</span></div></div>
+<p><b>Swampy Junior is a virtual driver. He’s Swampy put on the Holodeck.</b> He gave the system rigorous testing and turned what he found into suggested improvements. He is not another real driver, and he is not a testimonial.</p>
+<div class="vacation"><h3>🎄 SJ is on Christmas vacation</h3><p>After five virtual years in the Holodeck, he is parked for the holidays. He will be back when there is something new to test.</p></div>
+<div class="counts"><div class="count"><b id="sj-offers">40,836</b><span>lifetime simulated<br>offers evaluated</span></div><div class="count"><b id="sj-days">1,826</b><span>lifetime virtual<br>days completed</span></div>
+<div class="count"><b id="sj-miles">115,402.2</b><span>lifetime simulated<br>trail miles</span></div><div class="count"><b id="sj-improvements">0</b><span>suggested improvements<br>found in current testing</span></div></div>
 <p class="fine">Real and simulated are never mixed. Offers, days and miles are SJ’s lifetime totals across simulator versions. Suggested improvements are the current test list only, so that count starts fresh when a new test begins — it is not a lifetime score. His offer count is every simulated offer the Holodeck generated and graded on base fare, including simulated offers that expired or waited unfinished. His miles were not driven and his money was not earned. Simulated money is not shown until we have quantified the test against the real record.</p>
-<p class="asof" id="sj-asof">Snapshot as of Dec 13, 2026, 7:54 AM EST. Updated daily — not a live feed.</p></section>
+<p class="asof" id="sj-asof">Final snapshot as of Dec 14, 2026, 9:32 AM EST. SJ is parked for Christmas vacation — not a live feed.</p></section>
 
 <section class="card coming"><div class="step">Coming soon</div><h2>The app is on the way</h2>
 <p><b>The SDM rideshare app — final title to be decided.</b></p>
-<p>Hansel is the build name. It is in daily use in Andrew’s car, and SJ puts the system through rigorous simulated shifts: rapid-fire offers, weak GPS, stacked calls, tired taps, and the rest of a real shift’s hard moments — so improvements are found in testing first.</p>
+<p>Hansel is the build name. It is in daily use in Andrew’s car, and SJ has put the system through rigorous simulated shifts: rapid-fire offers, weak GPS, stacked calls, tired taps, and the rest of a real shift’s hard moments — so improvements could be found in testing first.</p>
 <p>It is not available yet, and no release date is being promised. The book-and-pencil system works now.</p>
 <a class="button secondary" href="../hansel/">See where Hansel stands</a></section>
 
@@ -111,5 +113,5 @@ nav a[aria-current="page"]{background:#f8f7f1;color:#18360c;border-color:#f8f7f1
 </main>
 <footer><b>SWAMPY &amp; KIDS</b><br>Burlington, North Carolina<br><a href="https://swampyandkids.com/">swampyandkids.com</a></footer>
 
-<script>(function(){fetch('../sj-ticker.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(d.schema!=='swampy-sj-ticker/v2')return;var n=function(x,o){return Number(x).toLocaleString('en-US',o||{})};document.getElementById('sj-offers').textContent=n(d.simulated_offers_evaluated);document.getElementById('sj-days').textContent=n(d.virtual_days_completed);document.getElementById('sj-miles').textContent=n(d.simulated_trail_miles,{minimumFractionDigits:1,maximumFractionDigits:1});document.getElementById('sj-improvements').textContent=n(d.current_epoch_suggested_improvements);var t=new Date(d.as_of),stale=Date.now()-t.getTime()>36*3600*1000;document.getElementById('sj-asof').textContent='Snapshot as of '+t.toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})+'. Updated daily — not a live feed.'+(stale?' Update overdue; showing the last verified count.':'')}).catch(function(){})})();</script>
+<script>(function(){fetch('../sj-ticker.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(d.schema!=='swampy-sj-ticker/v2')return;var n=function(x,o){return Number(x).toLocaleString('en-US',o||{})};document.getElementById('sj-offers').textContent=n(d.simulated_offers_evaluated);document.getElementById('sj-days').textContent=n(d.virtual_days_completed);document.getElementById('sj-miles').textContent=n(d.simulated_trail_miles,{minimumFractionDigits:1,maximumFractionDigits:1});document.getElementById('sj-improvements').textContent=n(d.current_epoch_suggested_improvements);var t=new Date(d.as_of);document.getElementById('sj-asof').textContent='Final snapshot as of '+t.toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})+'. SJ is parked for Christmas vacation — not a live feed.'}).catch(function(){})})();</script>
 </body></html>
