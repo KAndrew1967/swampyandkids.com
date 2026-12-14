@@ -1,17 +1,17 @@
 {
   "schema": "swampy-sj-ticker/v2",
-  "as_of": "2026-12-14T06:57:51-0500",
+  "as_of": "2026-12-14T09:32:40-0500",
   "count_scope": "Lifetime simulated offers, virtual days and simulated trail miles across simulator versions. Suggested improvements are the current test epoch only.",
-  "simulated_offers_evaluated": 28113,
-  "virtual_days_completed": 1267,
-  "virtual_day_current": 1267,
-  "simulated_trail_miles": 81669.1,
+  "simulated_offers_evaluated": 40836,
+  "virtual_days_completed": 1826,
+  "virtual_day_current": 1826,
+  "simulated_trail_miles": 115402.2,
   "current_epoch_suggested_improvements": 0,
   "current_epoch": {
     "id": "2026-12-13-money-mirror-2",
     "label": "Money mirror - ordinary",
     "started_day": 154,
-    "completed_days": 1114,
+    "completed_days": 1673,
     "simulator_mode": "money_mirror"
   },
   "simulated_gross_money": null,
