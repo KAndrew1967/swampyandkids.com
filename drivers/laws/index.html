@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State Rideshare Law for Drivers — Swampy &amp; Kids</title>
+<meta name="description" content="Free, driver-plain state rideshare law reference from primary sources. North Carolina is available now, checked December 15, 2026.">
+<link rel="canonical" href="https://swampyandkids.com/drivers/laws/">
+<link rel="stylesheet" href="laws.css">
+</head>
+<body>
+<!-- Template note (code only, not public copy): a state page can have metro/city
+     pages under it where a local regulator materially changes the driver's rules.
+     Which places earn that treatment comes from primary-source evidence when their
+     turn comes. Do not pre-list metros publicly. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://swampyandkids.com/">Swampy &amp; Kids</a>
+    <p class="place">Burlington, North Carolina</p>
+    <nav aria-label="Main">
+      <a href="https://swampyandkids.com/drivers/">Drivers</a>
+      <a href="./" aria-current="page">State law</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <p class="eyebrow">Free for drivers</p>
+    <h1>State rideshare law, in driver-plain words</h1>
+    <p class="lede">Pick your state. We read the official statute, put the basics up front, and show the source and the date we checked it.</p>
+    <p><strong>General information, not legal advice.</strong> State law only on these pages. Laws change, and cities, airports, and platforms can add rules within their authority.</p>
+
+    <section class="panel" aria-labelledby="picker-heading">
+      <h2 id="picker-heading">Pick your state</h2>
+      <label for="state-picker">State</label>
+      <select id="state-picker">
+        <option value="">Choose a state</option>
+        <option value="north-carolina/">North Carolina</option>
+        <option value="not-yet">Another state — not published yet</option>
+      </select>
+      <div>
+        <button type="button" id="picker-go">Show the rules</button>
+      </div>
+      <p id="picker-message" role="status" aria-live="polite"></p>
+      <p><small>This picker runs on this page only. It collects, stores, and sends nothing.</small></p>
+    </section>
+
+    <section class="panel" aria-labelledby="available-heading">
+      <h2 id="available-heading">Available now</h2>
+      <p class="big"><a href="north-carolina/"><strong>North Carolina rideshare law</strong></a> — child seats and seat belts, TNC basics, phone and texting, and dashcam audio. Checked December 15, 2026.</p>
+      <p>Other states are not published yet. Check back — each state gets added only after its official sources are read.</p>
+      <div class="actions">
+        <a class="button" href="north-carolina/">Read North Carolina</a>
+        <a class="button secondary" href="https://swampyandkids.com/drivers/">Back to Drivers</a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <p><strong>SWAMPY &amp; KIDS</strong><br>Burlington, North Carolina<br><a href="https://swampyandkids.com/">swampyandkids.com</a></p>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var picker = document.getElementById("state-picker");
+  var button = document.getElementById("picker-go");
+  var message = document.getElementById("picker-message");
+  function choose(value) {
+    if (value === "north-carolina/") { return {go: "north-carolina/", text: ""}; }
+    if (value === "not-yet") { return {go: "", text: "That state is not published yet. North Carolina is the page available now."}; }
+    return {go: "", text: "Pick a state first."};
+  }
+  button.addEventListener("click", function () {
+    var result = choose(picker.value);
+    if (result.go) { window.location.href = result.go; }
+    else { message.textContent = result.text; }
+  });
+})();
+</script>
+</body>
+</html>
