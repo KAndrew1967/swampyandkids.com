@@ -18,7 +18,7 @@
 var yuleTag=document.createElement('script');yuleTag.src='https://www.youtube.com/iframe_api';document.head.appendChild(yuleTag);
 var yulePlayer;
 function onYouTubeIframeAPIReady(){yulePlayer=new YT.Player('yule-player',{videoId:'UWWwwJWL0iw',playerVars:{autoplay:1,mute:1,loop:1,playlist:'UWWwwJWL0iw',playsinline:1,rel:0},events:{onReady:function(e){e.target.mute();e.target.playVideo();}}});}
-function yuleSound(){if(yulePlayer&&yulePlayer.unMute){yulePlayer.unMute();yulePlayer.setVolume(100);yulePlayer.playVideo();var b=document.getElementById('yule-sound-btn');b.textContent='🎄 Sound on — Merry Christmas! 🎄';b.disabled=true;b.style.opacity='.75';}}
+var yuleSoundOn=false;function yuleSound(){var b=document.getElementById('yule-sound-btn');if(!yulePlayer||!yulePlayer.unMute){return;}if(yuleSoundOn){yulePlayer.mute();yuleSoundOn=false;b.textContent='🔊 CLICK HERE FOR SOUND 🔊';}else{yulePlayer.unMute();yulePlayer.setVolume(100);yulePlayer.playVideo();yuleSoundOn=true;b.textContent='🔊 SOUND ON — TAP TO MUTE';}}
 </script>
 </section>
 <!-- YULE-LOG-END -->
