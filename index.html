@@ -6,22 +6,31 @@
 <link rel="stylesheet" href="style.css"></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="./">Swampy &amp; Kids</a><div class="place">Burlington, North Carolina</div><nav aria-label="Main"><a href="./" aria-current="page">Home</a><a href="services/">Services</a><a href="books/">Books</a><a href="drivers/">Drivers</a><a href="si-moneymaker/">SI Moneymaker</a><a href="contact/">Contact</a></nav></div></header>
 <main class="wrap"><div class="hero-art"><img src="Swampy-Kids-Business-Card-V3-FRONT-TYPESET.png" alt="Swampy &amp; Kids — Andrew “Swampy” Goodwin with the goats, the rideshare car, and a box of old electronics"></div>
-<!-- YULE-LOG-START (live through Dec 26, 2026; remove Dec 27) -->
-<section class="yule-log" style="margin:1em 0;text-align:center">
-<h2 style="margin:.2em 0">🔥 The Swampy &amp; Kids Yule Log</h2>
-<p style="margin:.2em 0 .6em">Merry Christmas — pull up a chair. The fire's on us through December 26.</p>
+<!-- NY-COUNTDOWN-START (swapped in Dec 31, 2026 per Andrew — the Dec 27 swap never landed; remove Jan 1, 2027) -->
+<!-- Midnight moment per Andrew's ruling Dec 27, 2026: no frills — at midnight the Yule log comes back on with a plain "Happy New Year from Swampy & Kids" and nothing else. -->
+<section class="ny-countdown" style="margin:1em 0;text-align:center">
+<div id="ny-before">
+<h2 style="margin:.2em 0">🎆 Counting Down to the New Year 🎆</h2>
+<p style="margin:.2em 0">Swampy &amp; Kids is counting down to the New Year:</p>
+<p id="ny-countdown-clock" style="font-size:2em;font-weight:bold;margin:.3em 0;font-variant-numeric:tabular-nums">100:00:00</p>
+<p style="margin:.2em 0">hours : minutes : seconds to midnight, New Year's Eve.<br>Happy New Year from Burlington, NC — see you in 2027.</p>
+</div>
+<div id="ny-after" style="display:none">
+<h2 style="margin:.2em 0">Happy New Year from Swampy &amp; Kids</h2>
 <div style="position:relative;padding-top:56.25%;max-width:880px;margin:0 auto">
 <div id="yule-player" style="position:absolute;inset:0;width:100%;height:100%"></div>
 </div>
 <p style="margin:.7em 0 0"><button id="yule-sound-btn" type="button" onclick="yuleSound()" style="font-size:1.35em;font-weight:bold;padding:.55em 1.2em;border-radius:.5em;border:3px solid #7a1f1f;background:#b3271e;color:#fff;cursor:pointer">🔊 CLICK HERE FOR SOUND 🔊</button></p>
+</div>
 <script>
-var yuleTag=document.createElement('script');yuleTag.src='https://www.youtube.com/iframe_api';document.head.appendChild(yuleTag);
-var yulePlayer;
+var yulePlayer;var yuleSoundOn=false;var yuleStarted=false;
+function startYule(){if(yuleStarted){return;}yuleStarted=true;var t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);}
 function onYouTubeIframeAPIReady(){yulePlayer=new YT.Player('yule-player',{videoId:'UWWwwJWL0iw',playerVars:{autoplay:1,mute:1,loop:1,playlist:'UWWwwJWL0iw',playsinline:1,rel:0},events:{onReady:function(e){e.target.mute();e.target.playVideo();}}});}
-var yuleSoundOn=false;function yuleSound(){var b=document.getElementById('yule-sound-btn');if(!yulePlayer||!yulePlayer.unMute){return;}if(yuleSoundOn){yulePlayer.mute();yuleSoundOn=false;b.textContent='🔊 CLICK HERE FOR SOUND 🔊';}else{yulePlayer.unMute();yulePlayer.setVolume(100);yulePlayer.playVideo();yuleSoundOn=true;b.textContent='🔊 SOUND ON — TAP TO MUTE';}}
+function yuleSound(){var b=document.getElementById('yule-sound-btn');if(!yulePlayer||!yulePlayer.unMute){return;}if(yuleSoundOn){yulePlayer.mute();yuleSoundOn=false;b.textContent='🔊 CLICK HERE FOR SOUND 🔊';}else{yulePlayer.unMute();yulePlayer.setVolume(100);yulePlayer.playVideo();yuleSoundOn=true;b.textContent='🔊 SOUND ON — TAP TO MUTE';}}
+(function(){var target=new Date('2027-01-01T00:00:00-05:00').getTime();var el=document.getElementById('ny-countdown-clock');var flipped=false;function pad(n){return (n<10?'0':'')+n;}function flip(){if(flipped){return;}flipped=true;document.getElementById('ny-before').style.display='none';document.getElementById('ny-after').style.display='block';startYule();}function tick(){var ms=target-Date.now();if(ms<=0){flip();return;}var s=Math.floor(ms/1000);var h=Math.floor(s/3600);var m=Math.floor((s%3600)/60);var ss=s%60;el.textContent=h+':'+pad(m)+':'+pad(ss);setTimeout(tick,1000);}tick();})();
 </script>
 </section>
-<!-- YULE-LOG-END -->
+<!-- NY-COUNTDOWN-END -->
 <h1 class="page">Swampy &amp; Kids</h1>
 <p class="lede">Andrew “Swampy” Goodwin, in the Burlington, North Carolina area. Pick the door you came for.</p>
 <div class="doors">
